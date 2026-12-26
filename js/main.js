@@ -27,7 +27,7 @@
       el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.arAlt;
     });
     html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
-    document.title = l === 'en' ? 'ALZEY | Specialized Uniform Company for Industry' : 'شركة الزي المتخصص للصناعة | ALZEY';
+    document.title = l === 'en' ? 'Specialized Uniform Company for Industry | ALZEY' : 'شركة الزي المتخصص للصناعة | ALZEY';
     $('#langBtn').textContent = l === 'en' ? 'عربي' : 'EN';
     $('#langBtn').setAttribute('aria-label', l === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
     $('#hLang').textContent = l === 'en' ? 'العربية' : 'English';
