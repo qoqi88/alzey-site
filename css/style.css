@@ -308,3 +308,17 @@ html[dir=ltr] .about-bg::after{transform:scaleX(-1)}
 
 .cc.wa{position:relative}
 .cc.wa .wa-ic{position:absolute;top:16px;inset-inline-end:44px;width:22px;height:22px;margin:0}
+
+/* three languages: Arabic, English, Chinese */
+html[data-l=zh] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Segoe UI",system-ui,sans-serif;line-height:1.9}
+.lang{display:flex;gap:2px;padding:4px;min-width:0;cursor:default}
+.lang button{border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:14px;padding:0 12px;border-radius:99px;cursor:pointer;transition:background .3s,color .3s}
+.lang button:hover{background:rgba(255,255,255,.15)}
+.lang button.on{background:var(--gold);color:var(--dark)}
+.lang:hover{background:rgba(16,41,29,.45);color:#fff;border-color:rgba(255,255,255,.45)}
+.h-lang{display:flex;gap:6px;padding:0;border:0;background:none;cursor:default}
+.h-lang:hover{background:none}
+.h-lang button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+.h-lang button:hover{background:var(--green);color:#fff}
+.h-lang button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.lang button:focus-visible,.h-lang button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}

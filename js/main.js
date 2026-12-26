@@ -12,34 +12,40 @@
       txt.split(/\s+/).forEach(function(w,i){ if(i) q.appendChild(document.createTextNode(' ')); var s=document.createElement('span'); s.className='w'; s.textContent=w; q.appendChild(s); });
     });
   }
+  function pick(el,key,l){ return l==='ar' ? el.dataset['ar'+key] : (el.dataset[l+key] || el.dataset['en'+key]); }
+  function splitChars(){
+    quotes.forEach(function(q){
+      var txt = q.textContent.trim(); q.textContent = '';
+      Array.from(txt).forEach(function(c){ var s=document.createElement('span'); s.className='w'; s.textContent=c; q.appendChild(s); });
+    });
+  }
   function setLang(l){
+    if(['ar','en','zh'].indexOf(l) < 0) l = 'ar';
     lang = l;
     $$('[data-en]').forEach(function(el){
       if(el.dataset.ar === undefined) el.dataset.ar = el.textContent;
-      el.textContent = l === 'en' ? el.dataset.en : el.dataset.ar;
+      el.textContent = pick(el,'',l);
     });
     $$('[data-en-href]').forEach(function(el){
       if(el.dataset.arHref === undefined) el.dataset.arHref = el.getAttribute('href');
-      el.setAttribute('href', l === 'en' ? el.dataset.enHref : el.dataset.arHref);
+      el.setAttribute('href', pick(el,'Href',l));
     });
     $$('[data-en-alt]').forEach(function(el){
       if(el.dataset.arAlt === undefined) el.dataset.arAlt = el.alt;
-      el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.arAlt;
+      el.alt = pick(el,'Alt',l);
     });
-    html.lang = l; html.dir = l === 'en' ? 'ltr' : 'rtl';
-    document.title = l === 'en' ? 'Specialized Uniform Company for Industry | ALZEY' : 'شركة الزي المتخصص للصناعة | ALZEY';
-    $('#langBtn').textContent = l === 'en' ? 'عربي' : 'EN';
-    $('#langBtn').setAttribute('aria-label', l === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
-    $('#hLang').textContent = l === 'en' ? 'العربية' : 'English';
-    $$('.hand').forEach(function(h){h.textContent = l === 'en' ? '→' : '←'});
-    $$('.cc .go, .dbtn .go').forEach(function(g){g.textContent = l === 'en' ? '→' : '←'});
-    splitWords();
+    var ltr = l !== 'ar';
+    html.lang = l === 'zh' ? 'zh-CN' : l; html.dir = ltr ? 'ltr' : 'rtl';
+    html.dataset.l = l;
+    document.title = {ar:'شركة الزي المتخصص للصناعة | ALZEY', en:'Specialized Uniform Company for Industry | ALZEY', zh:'专业制服工业公司 | ALZEY'}[l];
+    $$('#langBtn button, #hLang button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === l); b.setAttribute('aria-pressed', b.dataset.l === l); });
+    $$('.hand').forEach(function(h){h.textContent = ltr ? '→' : '←'});
+    $$('.cc .go, .dbtn .go').forEach(function(g){g.textContent = ltr ? '→' : '←'});
+    if(l === 'zh') splitChars(); else splitWords();
     try { localStorage.setItem('alzey-lang', l); } catch(e){}
     if(window.__alzeyResize) window.__alzeyResize();
   }
-  function toggleLang(){ setLang(lang === 'en' ? 'ar' : 'en'); }
-  $('#langBtn').addEventListener('click', toggleLang);
-  $('#hLang').addEventListener('click', toggleLang);
+  $$('#langBtn button, #hLang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.l); }); });
   setLang(lang);
 
   /* reveal on scroll + counters */
