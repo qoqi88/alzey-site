@@ -322,3 +322,22 @@ html[data-l=zh] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaH
 .h-lang button:hover{background:var(--green);color:#fff}
 .h-lang button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .lang button:focus-visible,.h-lang button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* email fallback box */
+.mailbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(10,24,17,.55);backdrop-filter:blur(3px)}
+.mailbox[hidden]{display:none}
+.mb-card{position:relative;width:min(440px,100%);background:#fff;color:var(--ink);border-radius:18px;padding:28px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:4px solid var(--gold);text-align:center}
+.mb-card h3{margin:0 0 8px;color:var(--green);font-size:1.25rem}
+.mb-card p{margin:0 0 16px;font-size:15px;color:#3b4a40;line-height:1.7}
+.mb-addr{font-size:1.2rem;font-weight:700;color:var(--dark);background:#f3f6f1;border:1px dashed #c9d4c6;border-radius:12px;padding:12px;margin-bottom:16px;user-select:all}
+.mb-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mb-acts>*{flex:1 1 120px;min-height:44px;display:grid;place-items:center;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.mb-copy{border:0;background:var(--green);color:#fff}
+.mb-copy:hover{background:var(--dark)}
+.mb-web{border:1px solid var(--line);color:var(--green);background:#fff}
+.mb-web:hover{border-color:var(--green)}
+.mb-x{position:absolute;top:8px;inset-inline-end:10px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:#6b776f;cursor:pointer;border-radius:50%}
+.mb-x:hover{background:#f0f3ef}
+.mb-ok{display:block;margin-top:10px;color:var(--green);font-weight:700;opacity:0;transition:opacity .3s}
+.mb-ok.on{opacity:1}
+.mb-acts button:focus-visible,.mb-acts a:focus-visible,.mb-x:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}

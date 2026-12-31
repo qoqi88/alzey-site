@@ -145,4 +145,40 @@
   addEventListener('scroll',function(){hBtn.classList.toggle('show', scrollY > innerHeight*0.5 || helper.classList.contains('open'))},{passive:true});
 
   orb.addEventListener('click', function(){scrollTo({top:0, behavior: reduce?'auto':'smooth'})});
+
+  /* email buttons: if no email app opens, offer copy / webmail */
+  var mailBox = $('#mailBox');
+  if(mailBox){
+    var mbOk = $('#mbOk'), lastFocus = null;
+    function closeMail(){ mailBox.hidden = true; mbOk.classList.remove('on'); if(lastFocus) lastFocus.focus(); }
+    function openMail(href){
+      var subj = ''; try { subj = decodeURIComponent((href.split('subject=')[1]||'')); } catch(e){}
+      var to = 'info@alzey.com.sa', q = encodeURIComponent(subj);
+      $('#mbGmail').href = 'https://mail.google.com/mail/?view=cm&to=' + to + '&su=' + q;
+      $('#mbOutlook').href = 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + q;
+      mailBox.hidden = false; $('#mbCopy').focus();
+    }
+    $$('a[href^="mailto:"]').forEach(function(a){
+      a.addEventListener('click', function(){
+        lastFocus = a;
+        var left = false, onBlur = function(){ left = true; };
+        window.addEventListener('blur', onBlur);
+        document.addEventListener('visibilitychange', onBlur);
+        setTimeout(function(){
+          window.removeEventListener('blur', onBlur);
+          document.removeEventListener('visibilitychange', onBlur);
+          if(!left) openMail(a.getAttribute('href'));
+        }, 1200);
+      });
+    });
+    $('#mbX').addEventListener('click', closeMail);
+    mailBox.addEventListener('click', function(e){ if(e.target === mailBox) closeMail(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !mailBox.hidden) closeMail(); });
+    $('#mbCopy').addEventListener('click', function(){
+      var t = 'info@alzey.com.sa';
+      function done(){ mbOk.classList.add('on'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, fallback); } else fallback();
+      function fallback(){ var i=document.createElement('textarea'); i.value=t; document.body.appendChild(i); i.select(); try{document.execCommand('copy'); done();}catch(e){} i.remove(); }
+    });
+  }
 })();
