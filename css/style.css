@@ -341,3 +341,7 @@ html[data-l=zh] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaH
 .mb-ok{display:block;margin-top:10px;color:var(--green);font-weight:700;opacity:0;transition:opacity .3s}
 .mb-ok.on{opacity:1}
 .mb-acts button:focus-visible,.mb-acts a:focus-visible,.mb-x:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mb-acts>*{flex:1 1 45%}
+.mb-main{border:0;background:var(--green);color:#fff}
+.mb-main:hover{background:var(--dark)}
+button.mb-web{font:inherit;font-weight:700}

@@ -156,11 +156,15 @@
       var to = 'info@alzey.com.sa', q = encodeURIComponent(subj);
       $('#mbGmail').href = 'https://mail.google.com/mail/?view=cm&to=' + to + '&su=' + q;
       $('#mbOutlook').href = 'https://outlook.office.com/mail/deeplink/compose?to=' + to + '&subject=' + q;
-      mailBox.hidden = false; $('#mbCopy').focus();
+      $('#mbApp').href = href;
+      mailBox.hidden = false; $('#mbGmail').focus();
     }
+    var desktop = matchMedia('(hover:hover) and (pointer:fine)').matches;
     $$('a[href^="mailto:"]').forEach(function(a){
-      a.addEventListener('click', function(){
+      if(a.id === 'mbApp') return;
+      a.addEventListener('click', function(e){
         lastFocus = a;
+        if(desktop){ e.preventDefault(); openMail(a.getAttribute('href')); return; }
         var left = false, onBlur = function(){ left = true; };
         window.addEventListener('blur', onBlur);
         document.addEventListener('visibilitychange', onBlur);
